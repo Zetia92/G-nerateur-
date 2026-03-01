@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon Améliorateur d'Image IA (Privé)</title>
+    <meta
+      name="description"
+      content="Application personnelle pour améliorer la résolution d'images en local depuis le navigateur."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Mon améliorateur d'image</h1>
+      <p>Version privée — traitement local dans ton navigateur</p>
+    </header>
+
+    <main class="container">
+      <section class="card upload-card">
+        <h2>1) Ajoute ton image</h2>
+        <label for="imageInput" class="dropzone" id="dropzone">
+          <input id="imageInput" type="file" accept="image/*" />
+          <span>Dépose une image ici ou clique pour sélectionner</span>
+        </label>
+      </section>
+
+      <section class="card options-card">
+        <h2>2) Choisis l'amélioration</h2>
+        <div class="options-row">
+          <label>
+            Multiplicateur
+            <select id="scaleFactor">
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+            </select>
+          </label>
+
+          <label>
+            Netteté
+            <input id="sharpen" type="range" min="0" max="100" value="20" />
+          </label>
+        </div>
+
+        <button id="enhanceBtn" class="primary" disabled>Améliorer l'image</button>
+      </section>
+
+      <section class="card preview-card">
+        <h2>3) Résultat</h2>
+        <div class="preview-grid">
+          <figure>
+            <figcaption>Original</figcaption>
+            <img id="originalPreview" alt="Aperçu original" />
+          </figure>
+          <figure>
+            <figcaption>Amélioré</figcaption>
+            <img id="enhancedPreview" alt="Aperçu amélioré" />
+          </figure>
+        </div>
+
+        <div class="actions">
+          <button id="downloadBtn" disabled>Télécharger le résultat</button>
+          <p id="statusText" class="status">Aucune image chargée.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Astuce: c'est une base perso. Si tu veux une vraie IA (super-résolution ESRGAN, etc.), on pourra ensuite brancher une API ou un backend Python.
+      </p>
+    </footer>
+
+    <canvas id="workCanvas" hidden></canvas>
+    <script src="script.js"></script>
+  </body>
+</html>
