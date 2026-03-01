@@ -52,6 +52,40 @@ Dans le terminal où le serveur tourne, appuie sur :
 
 - `Ctrl + C`
 
+## Guide ultra débutant (très visuel)
+
+Si c'est ta première fois avec un projet web local, suis exactement ce mini-checklist :
+
+1. **Ouvre le terminal**.
+2. **Copie/colle** cette commande puis Entrée :
+
+   ```bash
+   cd /workspace/G-nerateur-
+   ```
+
+3. **Copie/colle** ensuite :
+
+   ```bash
+   python3 -m http.server 4173
+   ```
+
+4. **Ne ferme pas** ce terminal (laisse-le ouvert).
+5. Ouvre ton navigateur et tape : `http://localhost:4173`.
+6. Sur la page :
+   - clique dans la zone de dépôt,
+   - choisis une image,
+   - clique sur **Améliorer l'image**,
+   - puis sur **Télécharger le résultat**.
+
+### Version ultra courte (30 secondes)
+
+```bash
+cd /workspace/G-nerateur-
+python3 -m http.server 4173
+```
+
+Puis ouvre `http://localhost:4173`.
+
 ## Dépannage rapide
 
 - **`python3: command not found`** : installe Python 3 ou utilise `python` selon ton système.
